@@ -40,12 +40,13 @@ out('assets/data.js', `// build.mjs が作るファイル。直すときは src/
 out('index.html', page({ path: 'index.html', cls: 'home', title: `${C.name} | 宇都宮市雀の宮の内科・外科・小児科`, desc: '0歳から100歳以上まで、家族みんなのかかりつけ医。宇都宮市雀の宮の内科・外科・小児科。一般診療は予約不要です。', body: homeBody(news) }));
 
 // トップ以外のページ
-for (const [p, h] of pages(news)) out(p, h);
+// 404 はどの深さの住所でも出るので、公開用ではサイトの一番上を基準にする
+for (const [p, h] of pages(news)) out(p, PUB && p === '404.html' ? h.replace(/(href|src)="(?!https?:|tel:|mailto:|#|data:|\/)/g, '$1="/') : h);
 
 // サイト内リンクの点検
 let bad = 0;
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-for (const f of walk(dist).filter(f => f.endsWith('.html'))) for (const m of fs.readFileSync(f, 'utf8').matchAll(/(?:href|src)="(?!https?:|tel:|#|data:)([^"#?]+)/g)) if (!fs.existsSync(path.join(path.dirname(f), m[1]))) { bad++; console.error('リンク切れ', path.relative(dist, f), m[1]); }
+for (const f of walk(dist).filter(f => f.endsWith('.html'))) for (const m of fs.readFileSync(f, 'utf8').matchAll(/(?:href|src)="(?!https?:|tel:|#|data:)([^"#?]+)/g)) if (!fs.existsSync(path.join(m[1][0] === '/' ? dist : path.dirname(f), m[1]))) { bad++; console.error('リンク切れ', path.relative(dist, f), m[1]); }
 for (const a of ages) if (!guides[a.guide] && a.guide != 'vaccines') stop(`年齢データの案内名 ${a.guide} がありません`);
 console.log(`できました: ${walk(dist).filter(f => f.endsWith('.html')).length}ページ、リンク切れ ${bad}件`);
 if (bad) process.exit(1);
