@@ -3,6 +3,7 @@ import C from '../data/clinic.mjs';
 import ages from '../data/ages.mjs';
 import guides from '../data/guides.mjs';
 import details from '../data/details.mjs';
+import official from '../data/official.mjs';
 import vaccines from '../data/vaccines.mjs';
 import notices from '../data/notices.mjs';
 import { ic } from './figures.mjs';
@@ -28,6 +29,7 @@ const guide = (id, d) => {
     bring ? blk({ h: '持ち物', ul: bring[1] }) : '',
     ...lists.map(l => blk({ h: l[0], ul: l[1] })),
     d.n ? `<p class="note">${d.n}</p>` : '', ...rest.map(blk),
+    official[id] ? `<section class="bk"><h2>宇都宮市のページ</h2><ul class="off">${official[id].map(x => `<li>${link(x)}</li>`).join('')}</ul></section>` : '',
     details.asof.ids.includes(id) ? `<p class="asof"${rv('subsidy')}>${details.asof.text}</p>` : '',
     related(d.r)].join('');
   return sub({ path: d.url, h1: d.t, desc: cut(d.a), crumb: [crumbs['guide/'], [d.g]], tag: d.w, ans: d.a, b: d.b, who: who[id], body });

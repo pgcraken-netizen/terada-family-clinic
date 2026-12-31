@@ -216,6 +216,7 @@ h1{font-size:min(10vw,2.7rem);margin-top:1.7rem;line-height:1.08}h1 span{display
 @media(min-width:760px){.st-links a{flex:0 0 auto;min-width:17rem}}
 @media(max-width:1100px){.needs ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.acc .side{order:-1;padding-top:1rem}}
+.off li{padding:.15rem 0}.off .more{line-height:1.5}
 /* ==== スマホの詰め(2026-12-31 実機で見ての指摘): 文字をひとまわり小さくし、1画面で見渡せる量を増やす ==== */
 @media(max-width:759px){
 html{font-size:15px;scroll-padding-top:62px}html.lg{font-size:18px}
