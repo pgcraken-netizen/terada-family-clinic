@@ -17,7 +17,7 @@ const band = (() => { const T = [...Array(41)].map((_, i) => i / 40), p = (t, s)
 const col = ['#3c9b4e', '#33a067', '#239a80', '#1787a8', '#2a7dbd', '#4a7ac4', '#6a76c6', '#7a70c2'];
 
 const cards = [['乳児健診', '4か月・10か月', 'guide/baby.html', 'g'], ['予防接種', '定期・任意', 'vaccines.html', 'g'], ['一般診療', 'かぜ・胃腸・けがなど', 'first.html', 'b'], ['生活習慣病', '高血圧・糖尿病など', 'guide/life.html', 'b'], ['もの忘れ相談', '認知機能の検査・相談', 'guide/memory.html', 'v'], ['訪問診療', 'ご自宅での診療', 'guide/home.html', 'v']];
-const needs = [['thermo', '熱・せき・下痢がある', '来院の前に、問診と電話をお願いします', 'fever.html'], ['band', 'けが・やけど', '予約はいりません。先に電話があると準備ができます', 'guide/wound.html'], ['paper', '健康診断・診断書', 'フォームに入力し、電話で日時を決めます', 'guide/checkup.html'], ['plane', '海外渡航・英文書類', '渡航ワクチンと、英文の診断書・証明書', 'guide/travel.html'], ['family', '親や家族のことで相談したい', 'もの忘れや通院のこと。ご家族だけでもどうぞ', 'family.html'], ['moon', '休日・夜間に具合が悪い', '夜間休日救急診療所の電話と時間', 'guide/night.html']];
+const needs = [['cal', '今日、受診したい', '何時までに行けばいいか、行き方', 'access.html'], ['paper', '初めて受診する', '来院の前に確かめること、持ち物', 'first.html'], ['family', '家族のもの忘れを相談したい', 'ご家族だけでもどうぞ', 'guide/memory.html'], ['home', '自宅での診療について知りたい', '通院がむずかしい方の訪問診療', 'guide/home.html'], ['syringe', '予防接種・健診を受けたい', 'お子さんから大人まで', 'vaccines.html'], ['check', '健康診断・診断書を頼みたい', '先にフォーム、そのあと電話', 'guide/checkup.html'], ['plane', '渡航前の予防接種を受けたい', '先にフォーム、そのあと電話', 'guide/travel.html'], ['globe', '英文診断書が必要', '先にフォーム、そのあと電話', 'guide/english.html']];
 const leaf = (x, y, r, s, c) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${c}" d="M0 0C10 -16 34 -18 50 -4C36 12 12 14 0 0Z"/>`;
 const L = ['#8cc152', '#a9d36f', '#c4e396', '#6eb93c'];
 const leaves = `<g>${[[20, 10, 40, 1.1, 0], [60, 4, 70, .9, 1], [2, 50, 20, 1, 2], [40, 48, 60, 1, 3], [8, 92, 35, 1.1, 1], [96, 14, 30, .8, 2], [6, 138, 60, .9, 0], [48, 100, 85, .7, 2], [2, 180, 30, .8, 1]].map(a => leaf(a[0], a[1], a[2], a[3], L[a[4]])).join('')}</g>`;
@@ -42,6 +42,7 @@ export const homeBody = news => `
 <p class="st-main"><b class="st-head">受付時間のご案内</b><span class="st-next">木曜・日曜・祝日はお休みです</span></p>
 <p class="st-time"><b>受付時間</b><span>${uketsuke.split(' / ').map(x => `<span class="nb">${x}</span>`).join('<br><i> / </i>')}</span></p>
 <p class="st-tel"><a class="btn" href="${telUrl(C.tel)}">${ic('tel')}<span><small>お電話はこちら</small>${C.tel}</span></a></p>
+<p class="st-links"><a href="fever.html">${ic('thermo')}熱・せきのある方へ</a><a href="guide/night.html">${ic('moon')}夜間・休日の相談先</a></p>
 <p class="st-night" hidden><b>お急ぎのとき</b><span>${C.night.name}<small>${C.night.hours}</small></span><a href="${telUrl(C.night.tel)}">${ic('tel')}${C.night.tel}</a></p>
 </div>
 <p class="dept"><b>診療科目</b><span>${C.departments.slice(0, -1).map(x => `<span class="nb">${x}・</span>`).join('')}<span class="nb">麻酔科(麻酔標榜医 寺田寛)</span></span></p>
@@ -60,7 +61,7 @@ ${river}
 <li data-rv="fever">${ic('thermo')}<p>熱・せき・下痢のある方は<b>来院前にご連絡ください</b></p></li>
 </ul></div></section>
 
-<section class="needs"><div class="w"><h2>用件から探す</h2><ul>${needs.map((n, i) => `<li><a href="${n[3]}">${ic(n[0])}<span><b>${n[1]}</b><small>${n[2]}</small></span>${ic('right')}</a></li>`).join('')}</ul></div></section>
+<section class="needs"><div class="w"><h2>どんなご用件ですか?</h2><ul>${needs.map((n, i) => `<li><a href="${n[3]}">${ic(n[0])}<span><b>${n[1]}</b><small>${n[2]}</small></span>${ic('right')}</a></li>`).join('')}</ul></div></section>
 
 <section class="doctor"><div class="w">
 <figure data-rv="photo"><img src="assets/img/incho.png" width="1122" height="1402" loading="lazy" alt="院長 寺田寛"></figure>

@@ -32,6 +32,9 @@
     if (t < min(b[1])) return { s: 'on', head: 'ただいま受付中', next: '午後の受付は' + b[1] + 'まで' };
     return { s: 'off', head: '本日の受付は終わりました', next: next, night: 1 };
   };
+  // #iki のように、たたんである話へ直接来たときは開いておく
+  var opened = function () { var e = /^#[a-z]+$/.test(location.hash) && $(location.hash); if (e && e.tagName === 'DETAILS') { e.open = true; e.scrollIntoView(); } };
+  opened(); window.addEventListener('hashchange', opened);
   window.tfcStatus = clinic;
   var last = '';
   var drawStatus = function () {
@@ -44,6 +47,7 @@
     // お知らせなど: 掲載期間の中だけ出す。data-max があれば、その件数まで
     var k = key(now), n = 0, L = $('#news'), max = L && +L.dataset.max || 99;
     $$('[data-start]').forEach(function (e) { var ok = k >= e.dataset.start && k <= e.dataset.end; if (L && L.contains(e)) ok = ok && n++ < max; e.hidden = !ok; });
+    var past = $('#past'); if (past && !past.dataset.ok) { past.dataset.ok = 1; $$('#news [data-end]').forEach(function (e) { if (k > e.dataset.end) { var c = e.cloneNode(true); c.removeAttribute('data-start'); c.hidden = false; past.lastElementChild.appendChild(c); past.hidden = false; } }); }
     var nw = $('.news'); if (nw) nw.classList.toggle('none', !n);
     var cm = $('.closed-msg'); if (cm) cm.hidden = !!$('[data-start]:not([hidden])');
   };

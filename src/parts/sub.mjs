@@ -6,7 +6,7 @@ import { page, telUrl, uketsuke } from './layout.mjs';
 
 export const T = t => `${t} | ${C.name}`;
 const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
-const isForm = u => /docs\.google\.com|%E8%8B%B1%E6%96%87%E8%A8%BA%E6%96%AD%E6%9B%B8/.test(u);
+const isForm = u => /docs\.google\.com|forms\.gle|%E8%8B%B1%E6%96%87%E8%A8%BA%E6%96%AD%E6%9B%B8/.test(u);
 export const rv = k => k ? ` data-rv="${k}"` : '';
 export const link = ([t, u]) => `<a class="more" href="${u}"${ext(u)}>${t}${ic('right')}</a>`;
 
@@ -14,7 +14,7 @@ export const link = ([t, u]) => `<a class="more" href="${u}"${ext(u)}>${t}${ic('
 export const btns = b => {
   if (!b || !b.length) return '';
   const f = b.find(x => isForm(x[1]));
-  const note = !f ? '' : f[1] == C.forms.fever ? '<p class="fnote">問診を送っただけでは、受診の予約になりません。送ったあと、必ずお電話ください。</p>' : '<p class="fnote">フォームだけでは予約になりません。メールを読んだあと、お電話ください。</p>';
+  const note = !f ? '' : f[1] == C.forms.fever ? '<p class="fnote">問診を送っただけでは、受診の予約になりません。送ったあと、必ずお電話ください。</p>' : '<p class="fnote">【重要】フォームを送ったあとに、お電話が必要です。フォームだけでは予約になりません。</p>';
   return `<div class="bs">${note}${b.map(([t, u]) => u.startsWith('tel:') ? `<a class="btn" href="${u}">${ic('tel')}<span>${t.replace('電話 ', '').replace(/(\d+-\d+-\d+)/, '<span class="nb">$1</span>')}</span></a>` : `<a class="btn line" href="${u}"${ext(u)}>${isForm(u) ? ic('paper') : ''}${t}${ic('right')}</a>`).join('')}</div>`;
 };
 const table = r => `<div class="tb"><table class="data">${r[0].some(Boolean) ? `<thead><tr>${r[0].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead>` : ''}<tbody>${r.slice(1).map(x => `<tr>${x.map((c, i) => i ? `<td>${/^0\d+-\d+-\d+$/.test(c) ? `<a href="${telUrl(c)}">${c}</a>` : c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;

@@ -24,6 +24,7 @@ export default {
   forms: {
     fever: 'https://docs.google.com/forms/d/e/1FAIpQLScy5jzOghmQnZj5A_rzK9GuRAFB74BsQqlmykBsF1uC5lbDUA/viewform',
     general: 'https://docs.google.com/forms/d/e/1FAIpQLSe3yq1sIezaINvJi7k6CTAsTFqOpDtl0-II-WS-gyu6QwpTkg/viewform',
+    english: 'https://forms.gle/QbLuZ9JQFiJiS7HH9',
     travel: 'https://docs.google.com/forms/d/e/1FAIpQLScNdp2fV45zlQIZ3MsLeZAtxkx8qx-yhx_Dgsh1aA5S5wCrjA/viewform',
   },
 };

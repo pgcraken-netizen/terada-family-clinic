@@ -52,7 +52,7 @@
     var a = el('a', { 'class': 'btn' + (line ? ' line' : ''), href: /^(https?:|tel:)/.test(u) ? u : root + u, text: t.replace(/^電話 /, '電話する ') });
     if (/^http/.test(u)) { a.target = '_blank'; a.rel = 'noopener'; } return a;
   };
-  var fnote = function (b) { return b && isForm(b[1]) ? el('p', { 'class': 'fnote', text: b[1] === C.forms.fever ? '問診を送ったあと、必ずお電話ください。' : 'フォームだけでは予約になりません。メールを読んだあと、お電話ください。' }) : null; };
+  var fnote = function (b) { return b && isForm(b[1]) ? el('p', { 'class': 'fnote', text: b[1] === C.forms.fever ? '問診を送ったあと、必ずお電話ください。' : 'フォームを送ったあとに、お電話が必要です。' }) : null; };
   var emg = function (q) {
     var s = q.normalize('NFKC');
     if (SOS.test(s)) return el('div', { 'class': 'emg', role: 'alert' }, el('b', { text: 'つらい気持ちを、ひとりで抱えないでください' }), el('p', { text: 'よりそいホットラインは24時間、無料で話を聞いてくれます。命の危険がせまっているときは119番へ。' }), el('div', { 'class': 'bs' }, btn('0120-279-338 に電話する', 'tel:0120279338'), btn('119番に電話する', 'tel:119', 1)));
@@ -147,7 +147,7 @@
     var f = fab.getBoundingClientRect(), side = $('.side .status'), c = side || $('.status'); if (!c) return;
     var s = c.getBoundingClientRect();
     if (s.bottom < f.top - 8 || s.top > f.bottom + 8 || s.right < f.left) return;
-    if (side) fab.style.right = Math.round(innerWidth - s.left + 12) + 'px'; else { var n = c.querySelector('.st-night a'), q = n && n.getBoundingClientRect(); if (q && q.width && q.bottom > f.top - 8 && q.top < f.bottom + 8) fab.style.right = Math.round(innerWidth - q.left + 12) + 'px'; }
+    if (side) fab.style.right = Math.round(innerWidth - s.left + 12) + 'px'; else { var L = innerWidth; [].forEach.call(c.querySelectorAll('.st-links a:last-child,.st-night a'), function (n) { var q = n.getBoundingClientRect(); if (q.width && q.bottom > f.top - 8 && q.top < f.bottom + 8) { L = Math.min(L, q.left); fab.style.right = Math.round(innerWidth - L + 12) + 'px'; } }); }
   };
   var later = function () { if (!tick) tick = requestAnimationFrame(dodge); };
   addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); setTimeout(dodge, 0); addEventListener('load', later); if (document.fonts) document.fonts.ready.then(later);
