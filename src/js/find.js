@@ -147,7 +147,7 @@
     var f = fab.getBoundingClientRect(), side = $('.side .status'), c = side || $('.status'); if (!c) return;
     var s = c.getBoundingClientRect();
     if (s.bottom < f.top - 8 || s.top > f.bottom + 8 || s.right < f.left) return;
-    if (side) fab.style.right = Math.round(innerWidth - s.left + 12) + 'px'; else { var L = innerWidth; [].forEach.call(c.querySelectorAll('.st-links a:last-child,.st-night a'), function (n) { var q = n.getBoundingClientRect(); if (q.width && q.bottom > f.top - 8 && q.top < f.bottom + 8) { L = Math.min(L, q.left); fab.style.right = Math.round(innerWidth - L + 12) + 'px'; } }); }
+    if (side) fab.style.right = Math.round(innerWidth - s.left + 12) + 'px'; else { var L = innerWidth; [].forEach.call(c.querySelectorAll('.st-night a'), function (n) { var q = n.getBoundingClientRect(); if (q.width && q.bottom > f.top - 8 && q.top < f.bottom + 8) { L = Math.min(L, q.left); fab.style.right = Math.round(innerWidth - L + 12) + 'px'; } }); }
   };
   var later = function () { if (!tick) tick = requestAnimationFrame(dodge); };
   addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); setTimeout(dodge, 0); addEventListener('load', later); if (document.fonts) document.fonts.ready.then(later);
