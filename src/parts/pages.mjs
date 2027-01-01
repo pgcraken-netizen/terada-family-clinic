@@ -43,12 +43,12 @@ export const sform = (q = '') => `<form class="sf" action="search.html" role="se
 
 /* ---- 発熱 ---- */
 const f = G.fever, fever = sub({
-  path: 'fever.html', h1: f.t, desc: cut(f.a), crumb: [['診療のご案内', 'guide/index.html']], tag: f.w, ans: f.a, rv: 'fever', who: ['woman', 'toddler'],
+  path: 'fever.html', h1: f.t, desc: cut(f.a), crumb: [['診療のご案内', 'guide/index.html']], tag: f.w, ans: f.a, who: ['woman', 'toddler'],
   b: [['ウェブ問診を開く', C.forms.fever], tel], body: [
     blk({ h: 'すぐに119番へ', warn: ['息が苦しい、息ができない', '意識がぼんやりする、呼びかけへの返事がおかしい', 'けいれんが続く、顔色や唇の色が悪い'], p: ['3か月以下の赤ちゃんの38度以上の熱は、急いで受診してください。'] }),
-    steps(f.s, '受診の順番', 'fever'),
+    steps(f.s, '受診の順番'),
     `<section class="bk"><h2>入口は2つあります</h2><p>熱などがある方は、ご案内があるまで車の中でお待ちください。付き添いの方も、右の入口からは入らないでください。</p>${doors}</section>`,
-    blk({ h: '車ではない方', p: ['待つ場所をご案内しますので、来院の前のお電話で「車ではありません」とお伝えください。'] }),
+    blk({ h: '徒歩や自転車で来られる方', p: ['来院の前に、ウェブ問診とお電話をお願いします。お電話で「車ではありません」とお伝えください。', '屋外の待機所でお待ちいただきます。寒い日は、暖かい服装でお越しください。'] }),
     blk({ h: '先にお電話をいただいたとき', p: ['ウェブ問診の入力がまだの方には、このページの「ウェブ問診を開く」からの登録をお願いしています。', '入力がむずかしい方は、そのことをお電話でお伝えください。'] }),
     blk({ h: '持ち物', ul: f.l[0][1] }),
     blk({ h: 'こんな症状も、先にお電話を', ul: ['熱、寒気、体のだるさ', 'せき、たん、のどの痛み、息苦しさ', '下痢、吐き気', '味やにおいが分からない'] }),
@@ -72,8 +72,8 @@ const access = page({
   path: 'access.html', title: T('時間・行き方'), desc: `受付は${uketsuke}。木曜・日曜・祝日は休診。JR雀宮駅の西口から歩いて7分、駐車場があります。`, cls: 'subp',
   body: `${head({ h1: '時間・行き方', crumb: [['クリニックについて']], ans: '月・火・水・金・土に診療しています。木曜・日曜・祝日はお休みです。', who: ['cane', 'worker'] })}<div class="w cols acc"><div class="mainc">
 <section class="bk"><h2>何時までに行けばいい?</h2><p class="lim-h">受付の締め切り</p><p class="lim"><span>午前<b>${C.am.uketsuke[1]}</b></span><span>午後<b>${C.pm.uketsuke[1]}</b></span></p><p>一般の診療に予約はいりません。<a href="fever.html">熱・せき・下痢のある方</a>は、来院の前にウェブ問診とお電話をお願いします。</p></section>
-<section class="bk"><h2>受付時間と診療時間</h2>${hours}<p class="time-n">診療時間は <span class="nb">${C.am.shinryo.join('〜')}</span> と <span class="nb">${C.pm.shinryo.join('〜')}</span> です。午後の受付は、診療が終わる30分前に締め切ります。</p>${ul(['祝日、12月29日〜1月3日、8月13日〜15日もお休みです', '診察時間の予約はできません。予防接種などの予約の方も、お待ちいただくことがあります', '検査をご希望の方は、早い時間にお越しください'])}</section>
-<section class="bk" id="map"><h2>場所</h2><p class="addr">〒${C.zip}<br>${C.pref}${C.city}${C.street}</p><p>雀宮中央小学校の運動場の向かい側です。</p><p class="bs"><a class="btn" href="${C.map}" target="_blank" rel="noopener">${ic('pin')}Googleマップで開く</a></p>${img('gaikan.jpg', 1479, 1109, 'クリニックの外観。紺と白の建物で、壁に TERADA FAMILY CLINIC の文字がある', '紺と白の建物が目印です')}</section>
+<section class="bk"><h2>受付時間と診療時間</h2>${hours}<p class="time-n">診療時間は <span class="nb">${C.am.shinryo.join('〜')}</span> と <span class="nb">${C.pm.shinryo.join('〜')}</span> です。午後の受付は、診療が終わる30分前に締め切ります。</p>${ul(['祝日、夏季、年末年始もお休みです。夏季と年末年始の日程は年度によって変わるため、<a href="news.html">お知らせ</a>でご案内します', '診察時間の予約はできません。予防接種などの予約の方も、お待ちいただくことがあります', '検査をご希望の方は、早い時間にお越しください'])}</section>
+<section class="bk" id="map"><h2>場所</h2><p class="addr">〒${C.zip}<br>${C.pref}${C.city}${C.street}</p><p>雀宮中央小学校の運動場の向かい側です。</p><p class="bs"><a class="btn" href="${C.map}" target="_blank" rel="noopener">${ic('pin')}Googleマップで開く</a></p>${img('gaikan-hiru.jpg', 1593, 1062, 'クリニックの外観。紺と白の建物で、壁に TERADA FAMILY CLINIC の文字がある', '紺と白の建物が目印です')}</section>
 <section class="bk"><h2>行き方</h2><div class="go"><div><h3>電車</h3><p>${C.access[0]}</p></div><div${rv('parking')}><h3>車</h3><p>国道4号「安塚街道入口」交差点を東へ約200m、右側です。駐車場があります。</p></div><div><h3>バス</h3><p>${C.access[2]}</p></div></div></section>
 ${blk({ h: '診療時間の外に具合が悪くなったら', html: cards(['night']) })}</div>${aside}</div>` });
 
@@ -114,7 +114,7 @@ const soc = ['日本内科学会', '日本小児科学会', '日本外科学会'
 const doctor = page({
   path: 'doctor.html', title: T('院長 寺田 寛'), desc: '院長 寺田寛の紹介。長崎県壱岐の島の出身。内科、外科、小児科を経験し、2009年10月に雀宮で開院しました。', cls: 'subp',
   body: `<div class="ph"><div class="w ph-in docp"><div class="ph-t"><nav class="bc" aria-label="現在の位置"><a href="index.html">トップ</a> <span>/</span> クリニックについて</nav><h1><small>院長</small>寺田 寛<i>てらだ ひろし</i></h1><blockquote>何科を受診すればいいか迷うときも、お気軽にご相談ください。</blockquote><p>長崎県の壱岐の出身です。2009年10月、雀の宮に開院しました。</p></div>
-<figure${rv('photo')}><img src="assets/img/incho.png" width="1122" height="1402" alt="院長 寺田寛"></figure></div>
+<figure${rv('photo')}><img src="assets/img/incho.jpg" width="900" height="1125" alt="院長 寺田寛"></figure></div>
 <svg class="ph-r" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C180 6 330 6 520 18S840 38 1000 16V28C840 46 700 34 520 28S180 18 0 34Z"/></svg></div>
 <div class="w cols"><div class="mainc">
 <section class="bk"><h2${rv('greeting')}>ごあいさつ</h2><p>これまでに得た知識や技術を、地域のみなさまの健康の維持と、健康づくりのお役に立てたいと思っています。</p><p>みなさまにとって、気軽に受診できる、親しみやすい医療機関を目指しています。スタッフ一同、誠心誠意努めてまいります。どうぞよろしくお願いいたします。</p></section>
@@ -126,7 +126,7 @@ const doctor = page({
 const place = sub({
   path: 'clinic.html', h1: '院内のようす', desc: '2022年11月に新しくなった建物です。靴のまま入れます。熱やせきのある方の入口は分かれています。', crumb: [['クリニックについて']], who: ['wheel', 'toddler'], rv: 'moved',
   ans: '2022年11月に新しくなった建物です。靴のまま入れます。', body: [
-    img('gaikan.jpg', 1479, 1109, 'クリニックの外観。紺と白の建物と、玄関の前の駐車場', '紺と白の建物です。玄関の前には、車いすの方の駐車スペースがあります'),
+    `<div class="gal g2">${img('gaikan-hiru.jpg', 1593, 1062, '昼の外観。紺と白の建物と、建物の前の駐車場', '<b>昼の外観</b>紺と白の建物です')}${img('gaikan-yoru.jpg', 1600, 1067, '夜の外観。看板と玄関に明かりがついている', '<b>夜の外観</b>暗くなると、看板に明かりがつきます')}</div>`,
     `<section class="bk"><h2>入口は2つあります</h2><p>熱、せき、下痢などのある方と、そのほかの方の入口を分けています。</p>${doors}</section>`,
     `<section class="bk"><h2>院内</h2><div class="gal">${img('machiai.png', 317, 211, '木の梁が見える待合室', '<b>待合室</b>木の梁が見える、明るい待合室です')}${img('shinsatsu.png', 317, 211, '診察用のベッドと机のある診察室', '<b>診察室</b>エコー検査を行うこともあります')}${img('naishikyo.png', 317, 211, '胃カメラの機器とベッドのある内視鏡室', '<b>内視鏡室</b>胃カメラの検査を行います')}${img('watari.png', 317, 211, '壱岐の写真が並ぶ渡り廊下', '<b>渡り廊下</b>院長の故郷、壱岐の島の写真を飾っています')}</div></section>`,
     `<section class="bk"><h2>マークの意味</h2><p>3つの丸い顔は「家族」「世代」「仲間」を表しています。</p></section>`, related(['fever', 'first', 'exam'].filter(x => G[x]))].join('') });
@@ -173,9 +173,9 @@ const enS = (h, b, k) => `<section class="bk"><h2${rv(k)}>${h}</h2>${b}</section
 const english = sub({
   path: 'en.html', h1: C.en, title: `${C.en} (English)`, desc: 'Terada Family Clinic in Utsunomiya, Tochigi. Hours, phone, directions, what to do if you have a fever, and medical documents in English.', wide: true, who: ['worker', 'woman', 'toddler'], crumb: [['English']],
   body: `<div lang="en" class="en-b">${enS('About us', `<p>We are a family clinic in Suzumenomiya, Utsunomiya. We see patients of all ages, from babies to people over 100.</p><p>Departments: Internal Medicine, Gastroenterology, Surgery, Pediatrics, Breast Surgery, Proctology, Emergency Medicine, Anesthesiology.</p>`, 'english')}
-${enS('Hours', `<div class="tb"><table class="data"><thead><tr><th scope="col">Mon, Tue, Wed, Fri, Sat</th><th scope="col">Reception</th><th scope="col">Consultation</th></tr></thead><tbody><tr><th scope="row">Morning</th><td>${C.am.uketsuke.join(' – ')}</td><td>${C.am.shinryo.join(' – ')}</td></tr><tr><th scope="row">Afternoon</th><td>${C.pm.uketsuke.join(' – ')}</td><td>${C.pm.shinryo.join(' – ')}</td></tr></tbody></table></div><p>Closed on Thursdays, Sundays, national holidays, December 29 to January 3, and August 13 to 15.</p><p>You do not need an appointment for general visits. Please arrive during reception hours.</p>`)}
+${enS('Hours', `<div class="tb"><table class="data"><thead><tr><th scope="col">Mon, Tue, Wed, Fri, Sat</th><th scope="col">Reception</th><th scope="col">Consultation</th></tr></thead><tbody><tr><th scope="row">Morning</th><td>${C.am.uketsuke.join(' – ')}</td><td>${C.am.shinryo.join(' – ')}</td></tr><tr><th scope="row">Afternoon</th><td>${C.pm.uketsuke.join(' – ')}</td><td>${C.pm.shinryo.join(' – ')}</td></tr></tbody></table></div><p>Closed on Thursdays, Sundays, national holidays, and for summer and New Year holidays. The summer and New Year dates change each year.</p><p>You do not need an appointment for general visits. Please arrive during reception hours.</p>`)}
 ${enS('Phone and address', `<p><a class="btn" href="${telUrl(C.tel)}">${ic('tel')}${C.tel}</a></p><p>5-5-1 Suzumenomiya, Utsunomiya, Tochigi ${C.zip}, Japan</p>${ul(['7-minute walk south from the west exit of JR Suzumenomiya Station', 'By car: about 200 m east of the "Yasuzuka Kaido Iriguchi" crossing on National Route 4. Parking is available.', 'By bus: 3-minute walk from the "Suzumenomiya Chuo Shogakko Mae" stop (Kanto Bus)'])}<p><a class="more" href="${C.map}" target="_blank" rel="noopener">Open in Google Maps${ic('right')}</a></p>`)}
-${enS('If you have a fever, cough or diarrhea', `<p>Please do not come straight into the clinic. Follow these steps.</p><ol class="steps">${[['Fill in the online questionnaire', `<a href="${C.forms.fever}" target="_blank" rel="noopener">Open the form (in Japanese)</a>. If this is difficult, please just call us.`], ['Call us before you come', 'We will tell you when to come.'], ['Wait in your car', 'Call us again when you arrive at the parking lot.'], ['Use the entrance on the left', 'The left door is for patients with fever and similar symptoms.']].map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>`, 'fever')}
+${enS('If you have a fever, cough or diarrhea', `<p>Please do not come straight into the clinic. Follow these steps.</p><ol class="steps">${[['Fill in the online questionnaire', `<a href="${C.forms.fever}" target="_blank" rel="noopener">Open the form (in Japanese)</a>. If this is difficult, please just call us.`], ['Call us before you come', 'We will tell you when to come.'], ['Wait in your car', 'Call us again when you arrive at the parking lot.'], ['Use the entrance on the left', 'The left door is for patients with fever and similar symptoms.']].map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>`)}
 ${enS('What to bring', ul(['My Number Card or eligibility certificate (Shikaku Kakuninsho) for health insurance', 'Your medicine notebook (Okusuri Techo), if you have one', 'For children: medical expense certificate and Mother and Child Health Handbook']))}
 ${enS('Documents in English', `<p>We issue medical certificates and vaccination certificates in English for study, work and visas. Please send the <a href="${C.forms.general}" target="_blank" rel="noopener">request form</a> first (in Japanese; choose 英文診断書 as the type), then call us to make an appointment. If you have already made an appointment by phone, please send the form afterwards.</p>${ul(['Medical certificate: ready by 14:00 on the third clinic day, counting the day of your visit, if no special tests are needed', 'Vaccination certificate: about 7 to 10 days. The fee is 9,900 yen (tax included)', 'Please bring your passport, vaccination records, and the form from your school or employer, if any'])}<p>These documents are not covered by health insurance. Please ask us about the fee for a medical certificate.</p>`, 'english')}
 ${enS('Night and holiday care', `<p>Utsunomiya City Night and Holiday Emergency Clinic (internal medicine, pediatrics)<br>968 Takebayashi-machi, Utsunomiya</p><p><a href="${telUrl(C.night.tel)}">${C.night.tel}</a></p><p>Every day 19:30 – 7:00 the next morning. Sundays and national holidays also 9:00 – 17:00.</p><p><strong>In a life-threatening emergency, call <a href="tel:119">119</a> for an ambulance.</strong></p>`)}</div>` });

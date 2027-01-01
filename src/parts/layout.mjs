@@ -52,7 +52,7 @@ ${body}
 </main>
 <footer><svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#cfe7a6" d="M0 40C260 -20 460 90 760 60S1240 0 1440 50V110H0Z"/><path fill="#a9dcf3" d="M0 76C220 40 420 100 700 84S1180 20 1440 70V110H0Z"/><path fill="#14224d" d="M0 98C300 74 640 112 900 98S1300 74 1440 92V111H0Z"/></svg>
 <div class="ft"><div class="w ft-in">
-<div><p class="ft-name"><small>${C.corp}</small>${C.name}</p><p>〒${C.zip} ${C.city}${C.street}</p><p>電話 <a href="${telUrl(C.tel)}">${C.tel}</a><br>FAX ${C.fax}</p><p>受付 ${uketsuke}<br>診療 ${shinryo}<br>休診 木曜・日曜・祝日、12/29〜1/3、8/13〜15</p></div>
+<div><p class="ft-name"><small>${C.corp}</small>${C.name}</p><p>〒${C.zip} ${C.city}${C.street}</p><p>電話 <a href="${telUrl(C.tel)}">${C.tel}</a><br>FAX ${C.fax}</p><p>受付 ${uketsuke}<br>診療 ${shinryo}<br>休診 木曜・日曜・祝日、夏季、年末年始</p></div>
 <div class="ft-night"><h2>休日・夜間に具合が悪いとき</h2><p>${C.night.name}<br>(${C.night.dept})</p><p><a class="big" href="${telUrl(C.night.tel)}">${C.night.tel}</a></p><p>${C.night.hours.replace(' / ', '<br>')}</p><p>意識がない、息が苦しいなど、命に関わるときは <a href="tel:119">119番</a> へ</p></div>
 <nav aria-label="主なページ"><h2>主なページ</h2><ul>${[['年齢から探す', 'age.html'], ['熱・せき・下痢のとき', 'fever.html'], ['診療・予防接種の一覧', 'guide/index.html'], ['ワクチン一覧', 'vaccines.html'], ['ご家族の相談', 'family.html'], ['時間・行き方', 'access.html'], ['院内掲示', 'notices/index.html'], ['採用', 'recruit.html'], ['プライバシーポリシー', 'privacy.html'], ['English', 'en.html'], ['Facebook', C.facebook]].map(([a, b]) => `<li><a href="${b}"${/^http/.test(b) ? ' target="_blank" rel="noopener"' : ''}${a == 'English' ? ' lang="en"' : ''}>${a}</a></li>`).join('')}</ul></nav>
 </div></div></footer>

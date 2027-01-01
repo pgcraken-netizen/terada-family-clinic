@@ -52,7 +52,7 @@
     var a = el('a', { 'class': 'btn' + (line ? ' line' : ''), href: /^(https?:|tel:)/.test(u) ? u : root + u, text: t.replace(/^電話 /, '電話する ') });
     if (/^http/.test(u)) { a.target = '_blank'; a.rel = 'noopener'; } return a;
   };
-  var fnote = function (b) { return b && isForm(b[1]) ? el('p', { 'class': 'fnote', text: b[1] === C.forms.fever ? '問診を送ったあと、必ずお電話ください。' : (b[2] ? '種別は「' + b[2] + '」を選びます。' : '') + 'フォームを送ったあとに、お電話が必要です。' }) : null; };
+  var fnote = function (b) { return b && isForm(b[1]) ? el('p', { 'class': 'fnote', text: b[1] === C.forms.fever ? '問診を送ったあと、当院からの連絡を待たずに、必ずお電話ください。' : (b[2] ? '種別は「' + b[2] + '」を選びます。' : '') + 'フォームを送ったあと、当院からの連絡を待たずに、お電話ください。' }) : null; };
   var emg = function (q) {
     var s = q.normalize('NFKC');
     if (SOS.test(s)) return el('div', { 'class': 'emg', role: 'alert' }, el('b', { text: 'つらい気持ちを、ひとりで抱えないでください' }), el('p', { text: 'よりそいホットラインは24時間、無料で話を聞いてくれます。命の危険がせまっているときは119番へ。' }), el('div', { 'class': 'bs' }, btn('0120-279-338 に電話する', 'tel:0120279338'), btn('119番に電話する', 'tel:119', 1)));

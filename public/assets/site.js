@@ -15,9 +15,9 @@
     var d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 6e4);
   };
   var closed = function (d) {
-    var k = key(d), md = k.slice(5), w = d.getDay();
+    var k = key(d), w = d.getDay();
     if (C.extraClosed[k]) return C.extraClosed[k];
-    for (var i = 0; i < C.yearlyClosed.length; i++) { var y = C.yearlyClosed[i]; if (md >= y[0] && md <= y[1]) return y[2]; }
+    for (var i = 0; i < C.seasonClosed.length; i++) { var y = C.seasonClosed[i]; if (k >= y[0] && k <= y[1]) return y[2]; }
     if (C.holidays.indexOf(k) >= 0) return '祝日のお休み';
     return C.weeklyClosed.indexOf(w) >= 0 ? WD[w] + '曜日のお休み' : '';
   };
@@ -38,6 +38,8 @@
   window.tfcStatus = clinic;
   var last = '';
   var drawStatus = function () {
+    var ph = $('#outside'), hr = jst().getHours(), night = hr >= 18 || hr < 6;
+    if (ph && night !== (ph.dataset.now === 'night')) { ph.dataset.now = night ? 'night' : ''; ph.src = 'assets/img/gaikan-' + (night ? 'yoru' : 'hiru') + '.jpg'; }
     var now = jst(), s = clinic(now), box = $('#status'), j = JSON.stringify(s);
     if (j !== last) {
       last = j;

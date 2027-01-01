@@ -27,7 +27,7 @@ if ((new Date(C.holidaysUntil) - Date.now()) / 864e5 < 90) console.warn(`注意:
 // 検索とチャットのデータ。案内のほかに、ページそのものも探せるようにする
 const strip = b => [b.h, b.lead, ...(b.p || []), ...(b.ul || []), ...(b.warn || []), ...(b.table || []).flat()].filter(Boolean).join(' ');
 const docs = [...Object.entries(guides).map(([id, d]) => ({ id, g: d.g, t: d.t, a: d.a, k: d.k, w: d.w, b: d.b, l: (d.l || []).filter(l => l[0] == '持ち物'), u: d.url, x: [...(d.s || []).flat(), ...(d.l || []).flat(2), d.n || '', ...(Array.isArray(details[id]) ? details[id].map(strip) : [])].join(' ') })), ...extra];
-const imgs = { '外観.jpg': 'gaikan.jpg', '待合室.png': 'machiai.png', '診察室.png': 'shinsatsu.png', '内視鏡室.png': 'naishikyo.png', '渡り廊下.png': 'watari.png', [S.portrait]: 'incho.png' };
+const imgs = { '外観.jpg': 'gaikan.jpg', '外観_昼.jpg': 'gaikan-hiru.jpg', '外観_夜.jpg': 'gaikan-yoru.jpg', '待合室.png': 'machiai.png', '診察室.png': 'shinsatsu.png', '内視鏡室.png': 'naishikyo.png', '渡り廊下.png': 'watari.png', [S.portrait]: 'incho.jpg' };
 fs.mkdirSync(path.join(dist, 'assets/img'), { recursive: true });
 for (const [a, b] of Object.entries(imgs)) fs.writeFileSync(path.join(dist, 'assets/img', b), fs.readFileSync(path.join(sozai, a)));
 for (const f of ['keiji-kakaritsuke.jpg', 'keiji-kinou.jpg']) fs.copyFileSync(path.join(src, 'img', f), path.join(dist, 'assets/img', f));

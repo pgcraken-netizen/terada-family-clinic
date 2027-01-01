@@ -32,7 +32,7 @@ ${people.map((p, i) => { const a = axis.pc.find(x => x[0] == p.age)[1], b = axis
 
 export const homeBody = news => `
 <section class="hero">
-<div class="photo"><img src="assets/img/gaikan.jpg" width="1479" height="1109" alt="てらだファミリークリニックの外観。紺と白の建物" fetchpriority="high"></div>
+<div class="photo"><img id="outside" src="assets/img/gaikan-hiru.jpg" width="1593" height="1062" alt="てらだファミリークリニックの外観。紺と白の建物" fetchpriority="high"></div>
 <svg class="leaves" viewBox="0 0 160 230" aria-hidden="true">${leaves}</svg>
 <div class="w">
 <p class="hand"><span>生まれてから、ずっと。</span><span>このまちで、家族の健康を支える</span><svg viewBox="0 0 450 24" aria-hidden="true"><path d="M4 8C30 26 60 20 120 14S330 2 446 8" fill="none" stroke="#6eb93c" stroke-width="3" stroke-linecap="round"/></svg></p>
@@ -45,7 +45,7 @@ export const homeBody = news => `
 <p class="st-links"><a href="fever.html">${ic('thermo')}熱・せきのある方へ</a><a href="guide/night.html">${ic('moon')}夜間・休日の相談先</a></p>
 <p class="st-night" hidden><b>お急ぎのとき</b><span>${C.night.name}<small>${C.night.hours}</small></span><a href="${telUrl(C.night.tel)}">${ic('tel')}${C.night.tel}</a></p>
 </div>
-<p class="dept"><b>診療科目</b><span>${C.departments.slice(0, -1).map(x => `<span class="nb">${x}・</span>`).join('')}<span class="nb">麻酔科(麻酔標榜医 寺田寛)</span></span></p>
+<p class="dept"><b>診療科目</b><span>${C.departments.map((x, i, a) => `<span class="nb">${x}${i < a.length - 1 ? '・' : ''}</span>`).join('')} <small class="nb">${C.departmentsNote}</small></span></p>
 </div></section>
 
 <section class="ages" aria-labelledby="ages-h"><svg class="hill" viewBox="0 0 1440 270" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0f7e0" d="M0 170C160 110 330 120 520 190S900 262 1080 210 1330 120 1440 150V270H0Z"/><path fill="#e4f1cb" d="M0 214C140 168 260 190 420 230S700 268 800 270H0Z"/></svg><svg class="tree" viewBox="0 0 130 190" aria-hidden="true"><path d="M62 188L64 96M64 140L46 116M64 126L84 104" stroke="#b79f78" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#a9d36f"><circle cx="64" cy="48" r="34"/><circle cx="34" cy="80" r="27"/><circle cx="95" cy="80" r="27"/></g><g fill="#c4e396"><circle cx="50" cy="58" r="22"/><circle cx="84" cy="54" r="18"/><circle cx="66" cy="86" r="22"/></g></svg><div class="w">
@@ -58,13 +58,13 @@ ${river}
 <section class="how" aria-label="受け方"><div class="w"><ul>
 <li>${ic('tel')}<p>子どもの定期予防接種・乳児健診は<b>お電話でご予約ください</b></p></li>
 <li>${ic('family')}<p>一般診療は<b>予約不要です</b><small>受付時間内に直接ご来院ください</small></p></li>
-<li data-rv="fever">${ic('thermo')}<p>熱・せき・下痢のある方は<b>来院前にご連絡ください</b></p></li>
+<li>${ic('thermo')}<p>熱・せき・下痢のある方は<b>来院前にご連絡ください</b></p></li>
 </ul></div></section>
 
 <section class="needs"><div class="w"><h2>どんなご用件ですか?</h2><ul>${needs.map((n, i) => `<li><a href="${n[3]}">${ic(n[0])}<span><b>${n[1]}</b><small>${n[2]}</small></span>${ic('right')}</a></li>`).join('')}</ul></div></section>
 
 <section class="doctor"><div class="w">
-<figure data-rv="photo"><img src="assets/img/incho.png" width="1122" height="1402" loading="lazy" alt="院長 寺田寛"></figure>
+<figure data-rv="photo"><img src="assets/img/incho.jpg" width="900" height="1125" loading="lazy" alt="院長 寺田寛"></figure>
 <div><h2>ひとりの医師が、<br>家族を診る</h2>
 <blockquote><p>何科を受診すればいいか迷うときも、お気軽にご相談ください。</p><footer>院長 寺田 寛</footer></blockquote>
 <div class="doc-t"><p>内科も、外科も、小児科も。赤ちゃんの健診から、親御さんのもの忘れの相談、通院がむずかしくなってからの訪問診療まで、同じ医師が続けて診ます。</p><p>専門の治療が必要なときは、連携する病院へご紹介します。</p></div>
@@ -80,7 +80,7 @@ ${river}
 <div class="news"><h2>お知らせ</h2><ul id="news" data-max="3">${news.map(n => `<li data-start="${n.start}" data-end="${n.end}"${n.rv ? ` data-rv="${n.rv}"` : ''}><a href="${n.url}"><time datetime="${n.start}">${n.start.replace(/-0?/g, '.')}</time><b>${n.t}</b><span>${n.d}</span></a></li>`).join('')}</ul><p><a class="more" href="news.html">お知らせ一覧${ic('right')}</a></p></div>
 <div class="time"><h2>時間と行き方</h2>
 <table><thead><tr><th scope="col">受付</th>${[1, 2, 3, 4, 5, 6, 0].map(d => `<th scope="col" data-d="${d}">${'日月火水木金土'[d]}</th>`).join('')}</tr></thead><tbody>${[C.am, C.pm].map(x => `<tr><th scope="row">${x.uketsuke.join('〜')}</th>${[1, 2, 3, 4, 5, 6, 0].map(d => C.weeklyClosed.includes(d) ? `<td class="x" data-d="${d}">休</td>` : `<td data-d="${d}"><span class="o"></span><span class="vh">受付</span></td>`).join('')}</tr>`).join('')}</tbody></table>
-<p class="time-n">診療は <span class="nb">${C.am.shinryo.join('〜')}</span> と <span class="nb">${C.pm.shinryo.join('〜')}</span> です。祝日、<span class="nb">12/29〜1/3</span>、<span class="nb">8/13〜15</span>もお休みです。</p>
+<p class="time-n">診療は <span class="nb">${C.am.shinryo.join('〜')}</span> と <span class="nb">${C.pm.shinryo.join('〜')}</span> です。祝日、夏季、年末年始もお休みです。</p>
 <ul class="way" data-rv="parking">${C.access.map(a => `<li>${a}</li>`).join('')}</ul>
 <p class="time-b"><a class="btn" href="${C.map}" target="_blank" rel="noopener">${ic('pin')}地図を開く</a><a class="more" href="access.html">くわしい行き方${ic('right')}</a></p></div>
 </div></section>`;

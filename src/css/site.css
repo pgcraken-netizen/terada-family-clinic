@@ -218,6 +218,7 @@ h1{font-size:min(10vw,2.7rem);margin-top:1.7rem;line-height:1.08}h1 span{display
 @media(max-width:1000px){.acc .side{order:-1;padding-top:1rem}}
 .off li{padding:.15rem 0}.off .more{line-height:1.5}
 .bs .kind{flex:0 0 100%;margin:0;font-size:.97rem}
+.dept small{font-size:.85em;font-weight:400}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* ==== スマホの詰め(2026-12-31 実機で見ての指摘): 文字をひとまわり小さくし、1画面で見渡せる量を増やす ==== */
 @media(max-width:759px){
 html{font-size:15px;scroll-padding-top:62px}html.lg{font-size:18px}
@@ -263,3 +264,5 @@ table{margin-top:.5rem}th,td{padding:.42rem 0}thead th:first-child,tbody th{widt
 }
 @media(max-width:350px){.six span{display:none}.hero .status{grid-template-columns:minmax(0,1fr)}.hero .st-time br{display:none}.hero .st-time i{display:inline;font-style:normal}.hero .st-tel .btn{width:100%}}
 @media(max-width:480px){.lg .hero .status{grid-template-columns:minmax(0,1fr)}.lg .hero .st-time br{display:none}.lg .hero .st-time i{display:inline;font-style:normal}.lg .hero .st-tel .btn{width:100%}.lg .six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:759px){.photo{overflow:hidden;-webkit-mask:linear-gradient(97deg,#0000 40%,#000 76%),linear-gradient(#000 48%,#0000 96%);-webkit-mask-composite:source-in;mask:linear-gradient(97deg,#0000 40%,#000 76%),linear-gradient(#000 48%,#0000 96%);mask-composite:intersect}.photo img{object-fit:cover;object-position:0 20%;width:82%;margin-left:30%}.hand{text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 7px #fff,0 0 10px #fff}h1{text-shadow:0 0 5px #fff,0 0 9px #fff}}
