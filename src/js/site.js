@@ -21,17 +21,104 @@
     if (C.holidays.indexOf(k) >= 0) return '祝日のお休み';
     return C.weeklyClosed.indexOf(w) >= 0 ? WD[w] + '曜日のお休み' : '';
   };
+  // 1日の受付。[開始, 終わり(分), 名前] の並び。カレンダーが読めればそれに合わせ、読めないときは data/clinic.mjs の決まりで出す
+  var hm = function (m) { return Math.floor(m / 60) + ':' + p2(m % 60); };
+  var cal = null, CAL = C.calendar || {};
+  var name = function (m) { return m < 720 ? '午前' : '午後'; };
+  // カレンダーの予定を日ごとに分ける。件名は画面に出さず、種類だけを使う
+  var sortEvents = function (items) {
+    var m = {}, last = '';
+    var put = function (k, e) { (m[k] = m[k] || []).push(e); };
+    items.forEach(function (x) {
+      var s = x.summary || '', a = x.start || {}, b = x.end || {}, off = /休診|休業|休暇|休み/.test(s), on = /営業|診療|受付/.test(s);
+      if (x.status === 'cancelled' || /休憩|昼休み/.test(s) || !off && !on) return;
+      // 「午後休診」はその半日、「午前のみ診療」は反対の半日を休みにする
+      var w = /(午前|午後)[^午、。・]*?(休|のみ|だけ)/.exec(s), half = '';
+      if (w && !a.dateTime) { off = true; half = w[2] === '休' ? w[1] : w[1] === '午前' ? '午後' : '午前'; }
+      var why = /夏/.test(s) ? '夏季のお休み' : /冬|年末|年始/.test(s) ? '年末年始のお休み' : /休診日/.test(s) ? '' : '臨時休診';
+      var e = { off: off, half: half, why: why, extra: /臨時|祝日/.test(s) && !off, rec: /受付/.test(s) };
+      var from = (a.date || a.dateTime || '').slice(0, 10), to = (b.date || b.dateTime || '').slice(0, 10), d = new Date(from + 'T00:00'), n = 0;
+      if (!from) return;
+      for (var k = from; n++ < 40 && (a.date ? k < to : k <= to); d.setDate(d.getDate() + 1), k = key(d)) {
+        var o = {}; for (var q in e) o[q] = e[q];
+        if (!a.date) { o.a = k === from ? min(a.dateTime.slice(11, 16)) : 0; o.b = k === to ? min(b.dateTime.slice(11, 16)) : 1440; }
+        put(k, o); if (!off && k > last) last = k;
+      }
+    });
+    return { m: m, last: last };
+  };
+  var dayOf = function (d) {
+    var k = key(d), why = closed(d), ev = cal && cal.m[k] || [], ons = ev.filter(function (e) { return !e.off && e.a != null; }), offs = ev.filter(function (e) { return e.off; });
+    var std = [[min(C.am.uketsuke[0]), min(C.am.uketsuke[1])], [min(C.pm.uketsuke[0]), min(C.pm.uketsuke[1])]];
+    var extra = ons.some(function (e) { return e.extra; });
+    // お休みの日の「臨時診療」は、毎週の「休診日」より優先する
+    if (why && extra) { ons = ons.filter(function (e) { return e.extra; }); offs = offs.filter(function (e) { return e.why; }); }
+    if (why && !extra) return { ss: [], why: (offs.filter(function (e) { return e.why && !e.half && e.a == null; })[0] || {}).why || why, exc: !!C.extraClosed[k] || C.seasonClosed.some(function (y) { return k >= y[0] && k <= y[1]; }) };
+    // 診療の予定から受付時間を出す。午前は30分前から、終わりはどちらも30分前まで
+    var ss = ons.map(function (e) { return e.rec ? [e.a, e.b] : [e.a < 720 ? e.a - 30 : e.a, e.b - 30]; }).sort(function (x, y) { return x[0] - y[0]; });
+    var inCal = cal && k < cal.last; if (!ss.length && !inCal) ss = std;
+    var exc = JSON.stringify(ss) !== JSON.stringify(std), w = ss.length ? '' : '臨時休診';
+    offs.forEach(function (e) {
+      var a = e.a, b = e.b; if (a == null) { a = e.half === '午後' ? 720 : 0; b = e.half === '午前' ? 720 : 1440; }
+      w = w || e.why || '臨時休診'; exc = true; var r = [];
+      ss.forEach(function (s) {
+        if (b <= s[0] || a >= s[1] + 30) return r.push(s);
+        if (a > s[0] && a - 30 > s[0]) r.push([s[0], Math.min(s[1], a - 30)]);
+        if (b < s[1]) r.push([Math.max(b, s[0]), s[1]]);
+      }); ss = r;
+    });
+    return { ss: ss, why: ss.length ? '' : w || '休診', exc: exc, part: exc && ss.length };
+  };
   var clinic = function (d) {
-    var a = C.am.uketsuke, b = C.pm.uketsuke, t = d.getHours() * 60 + d.getMinutes(), why = closed(d), n = new Date(d), tm = new Date(d);
-    do n.setDate(n.getDate() + 1); while (closed(n)); tm.setDate(tm.getDate() + 1);
-    var next = '次は' + (key(n) === key(tm) ? '明日、' : '') + (n.getMonth() + 1) + '月' + n.getDate() + '日(' + WD[n.getDay()] + ') ' + a[0] + 'から受付';
-    if (why) return { s: 'off', head: '本日は休診です', next: next, why: why, night: 1 };
-    if (t < min(a[0])) return { s: 'wait', head: a[0] + 'から受付します', next: '午前の受付は' + a[1] + 'まで', night: 1 };
-    if (t < min(a[1])) return { s: 'on', head: 'ただいま受付中', next: '午前の受付は' + a[1] + 'まで' };
-    if (t < min(b[0])) return { s: 'wait', head: '午後は' + b[0] + 'から', next: '午前の受付は終わりました' };
-    if (t < min(b[1])) return { s: 'on', head: 'ただいま受付中', next: '午後の受付は' + b[1] + 'まで' };
+    var t = d.getHours() * 60 + d.getMinutes(), D = dayOf(d), ss = D.ss, n = new Date(d), tm = new Date(d), c = 0;
+    do n.setDate(n.getDate() + 1); while (!dayOf(n).ss.length && ++c < 60); tm.setDate(tm.getDate() + 1);
+    var next = c > 59 ? '次の受付日はお電話でお尋ねください' : '次は' + (key(n) === key(tm) ? '明日、' : '') + (n.getMonth() + 1) + '月' + n.getDate() + '日(' + WD[n.getDay()] + ') ' + hm(dayOf(n).ss[0][0]) + 'から受付';
+    if (!ss.length) return { s: 'off', head: '本日は休診です', next: next, why: D.why, night: 1 };
+    var am = ss.some(function (s) { return s[0] < 720; }), pm = ss.some(function (s) { return s[1] > 720; });
+    for (var i = 0; i < ss.length; i++) {
+      var s = ss[i], nm = name(s[0]), rest = nm === '午前' && !pm ? '。午後は休診です' : '';
+      if (t < s[0]) return i ? { s: 'wait', head: nm + 'は' + hm(s[0]) + 'から', next: name(ss[i - 1][0]) + 'の受付は終わりました' } : { s: 'wait', head: (am ? '' : '午後') + hm(s[0]) + 'から受付します', next: am ? nm + 'の受付は' + hm(s[1]) + 'まで' + rest : '午前は休診です', night: 1 };
+      if (t < s[1]) return { s: 'on', head: 'ただいま受付中', next: nm + 'の受付は' + hm(s[1]) + 'まで' + rest };
+    }
     return { s: 'off', head: '本日の受付は終わりました', next: next, night: 1 };
   };
+  // 14日先までの、いつもと違う休みや時間。同じ理由が続く日はまとめる
+  var soon = function (now) {
+    var r = [], d = new Date(now), md = function (x) { return (x.getMonth() + 1) + '月' + x.getDate() + '日(' + WD[x.getDay()] + ')'; };
+    for (var i = 0; i < 15; i++, d.setDate(d.getDate() + 1)) {
+      var D = dayOf(d), l = r[r.length - 1]; if (!D.exc) continue;
+      if (D.part) { r.push({ t: md(d) + 'の受付は ' + D.ss.map(function (s) { return hm(s[0]) + '〜' + hm(s[1]); }).join('、') }); continue; }
+      if (l && l.why === D.why && l.i === i - 1) { l.i = i; l.t = l.f + 'から' + md(d) + 'まで ' + l.why; } else r.push({ i: i, why: D.why, f: md(d), t: md(d) + ' ' + D.why });
+    }
+    return r.slice(0, 2).map(function (x) { return x.t; });
+  };
+  // アクセスのページの「今月と来月の診療日」
+  var drawMonths = function (now) {
+    var box = $('#months'); if (!box) return; box.textContent = ''; box.hidden = false;
+    for (var m = 0; m < 2; m++) {
+      var f = new Date(now.getFullYear(), now.getMonth() + m, 1), tb = document.createElement('table'), cp = tb.createCaption(), h = tb.createTHead().insertRow(), bd = tb.createTBody(), tr = bd.insertRow(), x;
+      cp.textContent = f.getFullYear() + '年' + (f.getMonth() + 1) + '月';
+      for (x = 0; x < 7; x++) { var th = document.createElement('th'); th.scope = 'col'; th.textContent = WD[x]; h.appendChild(th); }
+      for (x = 0; x < f.getDay(); x++) tr.insertCell();
+      for (var mo = f.getMonth(); f.getMonth() === mo; f.setDate(f.getDate() + 1)) {
+        if (!f.getDay() && tr.cells.length) tr = bd.insertRow();
+        var D = dayOf(f), c = tr.insertCell(), sm = document.createElement('small'), on = D.ss.length, amo = on && D.ss.every(function (s) { return s[0] < 720; }), pmo = on && D.ss.every(function (s) { return s[0] >= 720; });
+        c.textContent = f.getDate(); sm.textContent = !on ? '休' : amo ? '午前' : pmo ? '午後' : D.part ? '変更' : ''; c.appendChild(sm);
+        c.className = (!on ? 'x' : D.part || amo || pmo ? 'h' : '') + (key(f) === key(now) ? ' now' : ''); if (key(f) === key(now)) c.setAttribute('aria-current', 'date');
+      }
+      box.appendChild(tb);
+    }
+  };
+  // Googleカレンダーを読む。10分ごとに読み直し、読めないときは24時間以内に読んだ内容を使う
+  var loadCal = function () {
+    if (!CAL.key || !window.fetch) return;
+    var a = new Date(Date.now() - 864e5 * 32), b = new Date(Date.now() + 864e5 * 75);
+    fetch('https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(CAL.id) + '/events?singleEvents=true&orderBy=startTime&maxResults=1000&timeZone=Asia%2FTokyo&fields=items(summary,status,start,end)&timeMin=' + a.toISOString() + '&timeMax=' + b.toISOString() + '&key=' + CAL.key)
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { cal = sortEvents(j.items || []); drawStatus(); try { localStorage.setItem('tfc-cal', JSON.stringify({ at: Date.now(), c: cal })); } catch (e) { } })
+      ['catch'](function () { });
+  };
+  if (CAL.key) { try { var old = JSON.parse(localStorage.getItem('tfc-cal')); if (old && Date.now() - old.at < 864e5) cal = old.c; } catch (e) { } }
   // #iki のように、たたんである話へ直接来たときは開いておく
   var opened = function () { var e = /^#[a-z]+$/.test(location.hash) && $(location.hash); if (e && e.tagName === 'DETAILS') { e.open = true; e.scrollIntoView(); } };
   opened(); window.addEventListener('hashchange', opened);
@@ -40,9 +127,10 @@
   var drawStatus = function () {
     var ph = $('#outside'), hr = jst().getHours(), night = hr >= 18 || hr < 6;
     if (ph && night !== (ph.dataset.now === 'night')) { ph.dataset.now = night ? 'night' : ''; ph.src = 'assets/img/gaikan-' + (night ? 'yoru' : 'hiru') + '.jpg'; }
-    var now = jst(), s = clinic(now), box = $('#status'), j = JSON.stringify(s);
+    var now = jst(), s = clinic(now), box = $('#status'), td = dayOf(now), up = soon(now), j = JSON.stringify([s, td, up, key(now), cal && cal.m]);
     if (j !== last) {
-      last = j;
+      last = j; drawMonths(now);
+      var inf = box && $('.st-info', box); if (inf) { inf.hidden = !up.length; inf.textContent = up.length ? 'お休みや時間の変更: ' + up.join('、') : ''; }
       if (box) { box.classList.remove('on', 'off', 'wait'); box.classList.add(s.s); $('.st-head', box).textContent = s.head; $('.st-next', box).textContent = s.next; $('.st-night', box).hidden = !s.night; }
     }
     $$('[data-d]').forEach(function (e) { e.classList.toggle('today', +e.dataset.d === now.getDay()); });
@@ -53,7 +141,7 @@
     var nw = $('.news'); if (nw) nw.classList.toggle('none', !n);
     var cm = $('.closed-msg'); if (cm) cm.hidden = !!$('[data-start]:not([hidden])');
   };
-  drawStatus(); setInterval(drawStatus, 30000);
+  drawStatus(); setInterval(drawStatus, 30000); loadCal(); setInterval(loadCal, 600000);
 
   /* ---- ヘッダーとメニュー ---- */
   var hd = $('#hd'), nav = $('#nav'), mb = $('.mbtn');

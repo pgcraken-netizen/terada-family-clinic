@@ -30,6 +30,7 @@ export const head = o => `<div class="ph"><div class="w ph-in"><div class="ph-t"
 <h1>${o.h1}</h1>${o.tag ? `<p class="tagw">${o.tag}</p>` : ''}${o.ans ? `<p class="ans"${rv(o.rv)}>${o.ans}</p>` : ''}${btns(o.b)}</div>${o.who ? figure(o.who) : ''}</div>
 <svg class="ph-r" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C180 6 330 6 520 18S840 38 1000 16V28C840 46 700 34 520 28S180 18 0 34Z"/></svg></div>`;
 export const aside = `<aside class="side"><div id="status" class="status" aria-live="polite"><p class="st-main"><b class="st-head">受付時間のご案内</b><span class="st-next">木曜・日曜・祝日はお休みです</span></p>
+<p class="st-info" hidden></p>
 <p class="st-tel"><a class="btn" href="${telUrl(C.tel)}">${ic('tel')}${C.tel}</a></p>
 <dl><dt>受付時間</dt><dd>${uketsuke.replace(' / ', '<br>')}</dd><dt>休診</dt><dd>木曜・日曜・祝日</dd></dl>
 <p class="st-night" hidden><b>お急ぎのとき</b><span>${C.night.name}</span><a href="${telUrl(C.night.tel)}">${ic('tel')}${C.night.tel}</a></p>

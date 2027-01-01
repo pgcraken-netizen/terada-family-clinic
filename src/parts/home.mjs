@@ -42,6 +42,7 @@ export const homeBody = news => `
 <p class="st-main"><b class="st-head">受付時間のご案内</b><span class="st-next">木曜・日曜・祝日はお休みです</span></p>
 <p class="st-time"><b>受付時間</b><span>${uketsuke.split(' / ').map(x => `<span class="nb">${x}</span>`).join('<br><i> / </i>')}</span></p>
 <p class="st-tel"><a class="btn" href="${telUrl(C.tel)}">${ic('tel')}<span><small>お電話はこちら</small>${C.tel}</span></a></p>
+<p class="st-info" hidden></p>
 <p class="st-links"><a href="fever.html">${ic('thermo')}熱・せきのある方へ</a><a href="guide/night.html">${ic('moon')}夜間・休日の相談先</a></p>
 <p class="st-night" hidden><b>お急ぎのとき</b><span>${C.night.name}<small>${C.night.hours}</small></span><a href="${telUrl(C.night.tel)}">${ic('tel')}${C.night.tel}</a></p>
 </div>

@@ -72,7 +72,8 @@ const access = page({
   path: 'access.html', title: T('時間・行き方'), desc: `受付は${uketsuke}。木曜・日曜・祝日は休診。JR雀宮駅の西口から歩いて7分、駐車場があります。`, cls: 'subp',
   body: `${head({ h1: '時間・行き方', crumb: [['クリニックについて']], ans: '月・火・水・金・土に診療しています。木曜・日曜・祝日はお休みです。', who: ['cane', 'worker'] })}<div class="w cols acc"><div class="mainc">
 <section class="bk"><h2>何時までに行けばいい?</h2><p class="lim-h">受付の締め切り</p><p class="lim"><span>午前<b>${C.am.uketsuke[1]}</b></span><span>午後<b>${C.pm.uketsuke[1]}</b></span></p><p>一般の診療に予約はいりません。<a href="fever.html">熱・せき・下痢のある方</a>は、来院の前にウェブ問診とお電話をお願いします。</p></section>
-<section class="bk"><h2>受付時間と診療時間</h2>${hours}<p class="time-n">診療時間は <span class="nb">${C.am.shinryo.join('〜')}</span> と <span class="nb">${C.pm.shinryo.join('〜')}</span> です。午後の受付は、診療が終わる30分前に締め切ります。</p>${ul(['祝日、夏季、年末年始もお休みです。夏季と年末年始の日程は年度によって変わるため、<a href="news.html">お知らせ</a>でご案内します', '診察時間の予約はできません。予防接種などの予約の方も、お待ちいただくことがあります', '検査をご希望の方は、早い時間にお越しください'])}</section>
+<section class="bk"><h2>受付時間と診療時間</h2>${hours}<p class="time-n">診療時間は <span class="nb">${C.am.shinryo.join('〜')}</span> と <span class="nb">${C.pm.shinryo.join('〜')}</span> です。午後の受付は、診療が終わる30分前に締め切ります。</p>${ul(['祝日、夏季、年末年始もお休みです。日程は下の診療日カレンダーでご確認ください', '診察時間の予約はできません。予防接種などの予約の方も、お待ちいただくことがあります', '検査をご希望の方は、早い時間にお越しください'])}</section>
+<section class="bk"><h2>診療日カレンダー</h2><p>「休」はお休み、「午前」はその時間だけの診療です。急なお休みもここに出ます。</p><div id="months" hidden></div><noscript><p>木曜・日曜・祝日はお休みです。</p></noscript></section>
 <section class="bk" id="map"><h2>場所</h2><p class="addr">〒${C.zip}<br>${C.pref}${C.city}${C.street}</p><p>雀宮中央小学校の運動場の向かい側です。</p><p class="bs"><a class="btn" href="${C.map}" target="_blank" rel="noopener">${ic('pin')}Googleマップで開く</a></p>${img('gaikan-hiru.jpg', 1593, 1062, 'クリニックの外観。紺と白の建物で、壁に TERADA FAMILY CLINIC の文字がある', '紺と白の建物が目印です')}</section>
 <section class="bk"><h2>行き方</h2><div class="go"><div><h3>電車</h3><p>${C.access[0]}</p></div><div${rv('parking')}><h3>車</h3><p>国道4号「安塚街道入口」交差点を東へ約200m、右側です。駐車場があります。</p></div><div><h3>バス</h3><p>${C.access[2]}</p></div></div></section>
 ${blk({ h: '診療時間の外に具合が悪くなったら', html: cards(['night']) })}</div>${aside}</div>` });
@@ -160,7 +161,7 @@ const nPages = notices.map(n => [nPath(n), sub({ path: nPath(n), h1: n.t, desc: 
 
 /* ---- プライバシーポリシー(原文どおり) ---- */
 const privacy = sub({ path: 'privacy.html', h1: 'プライバシーポリシーについて', title: 'プライバシーポリシー', desc: '医療法人生寿会てらだファミリークリニックの個人情報の取り扱いについて。', body: `<div class="org"><p>医療法人生寿会てらだファミリークリニック(以下「当法人」という。）は、個人情報に関し下記を厳守いたします。</p><p>１．当法人は、当サイトに対するお問合せ、ご質問等により提供された個人情報を、その回答以外に使用することはありません。業務のご依頼等があった場合は、業務遂行のため提供された個人情報をご連絡等に使用いたします。</p><p>２．提供された個人情報については、細心の注意を持ってこれを取り扱い、当法人で厳重に管理いたします。</p><p>３．当医院は提供された個人情報に関し、<br>　①ご本人の同意があった場合、<br>　②行政機関、司法機関から法的義務に基づく要請を受けた場合<br>　　を除いて第三者に開示することはありません。</p><p>2009年10月1日<br>医療法人生寿会てらだファミリークリニック　院長　寺田寛</p></div>
-<section class="bk"><h2>このサイトが端末に残すもの</h2><p>文字の大きさと、「わが家のメモ」に入れた年齢を、お使いの端末の中だけに保存します。当院や外部には送りません。</p></section>` });
+<section class="bk"><h2>このサイトが端末に残すもの</h2><p>文字の大きさと、「わが家のメモ」に入れた年齢を、お使いの端末の中だけに保存します。当院や外部には送りません。</p>${C.calendar.key ? '<p>診療日をお知らせするため、当院の公開カレンダー(Googleカレンダー)を読み込み、その内容を端末に残します。このとき、ページを開いた端末のIPアドレスなどの通信の情報がGoogleに伝わります。入力された内容は送りません。</p>' : ''}</section>` });
 
 /* ---- 検索 ---- */
 export const pop = ['熱がある', '夜中に具合が悪い', '診断書', '予防接種のあとお風呂', '犬にかまれた', '肺炎球菌', 'いびき', '駐車場'];

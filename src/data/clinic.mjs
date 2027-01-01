@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+const KEY = new URL('./calendar-key.txt', import.meta.url);
 // 医院の基本情報。ここを直すと、全ページと受付状況の表示に反映される。
 export default {
   corp: '医療法人生寿会', name: 'てらだファミリークリニック', en: 'Terada Family Clinic',
@@ -13,8 +15,10 @@ export default {
   pm: { uketsuke: ['14:00', '17:30'], shinryo: ['14:00', '18:00'] },
   // 毎週の休診日。0=日曜 … 6=土曜
   weeklyClosed: [0, 4],
-  // 夏季と年末年始の休み。年度によって変わるので、毎年ここに足す。[開始日, 終了日, 理由]
-  // 2027年の夏季と年末年始は、前の年と同じ日を仮に入れてある。院長に確かめて直す。
+  // Googleカレンダー「てらだファミリークリニック 営業時間」(公開)。key は src/data/calendar-key.txt から読む(リポジトリには入れない)。なければ読みに行かない
+  calendar: { id: 'a7e6bd63c5e6aa8b9ef086b3a8aed95e88bc501bdda4ef4727bb76c3fe746c61@group.calendar.google.com', key: existsSync(KEY) ? readFileSync(KEY, 'utf8').trim() : '' },
+  // 夏季と年末年始の休み。カレンダーが読めないときの控え。[開始日, 終了日, 理由]
+  // 2027年の分は、2027-01-01 にGoogleカレンダーと照らし合わせた。
   seasonClosed: [['2026-12-29', '2027-01-03', '年末年始のお休み'], ['2027-08-13', '2027-08-15', '夏季のお休み'], ['2027-12-29', '2028-01-03', '年末年始のお休み']],
   // 臨時休診 { '2027-02-10': '臨時休診' } のように足す
   extraClosed: {},

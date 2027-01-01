@@ -219,6 +219,8 @@ h1{font-size:min(10vw,2.7rem);margin-top:1.7rem;line-height:1.08}h1 span{display
 .off li{padding:.15rem 0}.off .more{line-height:1.5}
 .bs .kind{flex:0 0 100%;margin:0;font-size:.97rem}
 .dept small{font-size:.85em;font-weight:400}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st-info{grid-column:1/-1;margin:0;font-weight:700;color:#8a1c15;line-height:1.5}
+#months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem 2rem;margin-top:.8rem}#months[hidden]{display:none}#months table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:center}#months caption{font-weight:700;padding-bottom:.3rem;text-align:left}#months :is(th,td){width:auto;text-align:center;padding:0}#months th{font-size:.85rem;color:var(--sub);padding:.2rem 0}#months td{height:3.1rem;border:1px solid var(--line);line-height:1.2;font-weight:700;vertical-align:middle}#months td:empty{border-color:transparent}#months small{display:block;font-size:.78rem;min-height:1.2em}#months .x{background:#fdf1ef;color:var(--red)}#months .h{background:#fff6dc;color:#6b4a00}#months .now{outline:3px solid var(--green);outline-offset:-3px}
 /* ==== スマホの詰め(2026-12-31 実機で見ての指摘): 文字をひとまわり小さくし、1画面で見渡せる量を増やす ==== */
 @media(max-width:759px){
 html{font-size:15px;scroll-padding-top:62px}html.lg{font-size:18px}
