@@ -3,7 +3,7 @@ export default {
   noindex: true,        // 公開するときに false にする。全ページの検索よけが外れる
   character: 'none',    // チャットのキャラクター。'none' か 'trio'(院長の了承後)
   stage: 6,             // 制作の段階
-  portrait: '院長ポートレート_2027b.jpg', // 院長の写真。素材フォルダの中の名前。元の小さい写真に戻すときは '院長.jpg'
+  portrait: '院長ポートレート_決定.jpg', // 院長の写真。素材フォルダの中の名前。元の小さい写真に戻すときは '院長.jpg'
   menu: [
     ['年齢から探す', 'age.html'],
     ['診療のご案内', [['はじめての方', 'first.html'], ['熱・せき・下痢', 'fever.html'], ['夜間・休日の相談先', 'guide/night.html'], ['子どもの病気', 'guide/kid.html'], ['けが・やけど', 'guide/wound.html'], ['生活習慣病', 'guide/life.html'], ['もの忘れの相談', 'guide/memory.html'], ['訪問診療', 'guide/home.html'], ['胃カメラ・検査', 'guide/exam.html'], ['すべての診療', 'guide/index.html']]],
